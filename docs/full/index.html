@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#020408">
+<meta name="description" content="驾驶星舰穿过虫洞，游历 18 个星区，在轨道与地表之间自由往返，随时加入远星舰队的战役。">
+<title>事件视界 · EVENT HORIZON</title>
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="touch.css">
+<link rel="license" href="GODOT.txt">
+<link rel="license" href="OFL.txt">
+</head>
+<body>
+<canvas id="canvas" tabindex="0" aria-label="事件视界" oncontextmenu="event.preventDefault()"></canvas>
+<main id="boot">
+<header><span>EVENT HORIZON</span><span>制作　Src塑料</span></header>
+<h1>事件视界</h1>
+<section>
+<div id="actions"><button id="go" disabled>进入游戏 <b>→</b></button></div>
+<div id="status" aria-live="polite">正在读取资源清单</div>
+<progress hidden id="bar" max="1" value="0"></progress>
+</section>
+<footer><span>18 个星区　 /　 自由探索　 /　 舰队战役　 /　 地表远征</span><a href="../quick.html">快速飞行 · 旧试玩版 ↗</a></footer>
+</main>
+<aside id="orbit" hidden><div id="info"></div><progress id="tile" value="0" max="1"></progress><button hidden id="retry">重试</button></aside>
+<script src="godot.js"></script>
+<script src="touch.js"></script>
+<script src="start.js"></script>
+</body></html>

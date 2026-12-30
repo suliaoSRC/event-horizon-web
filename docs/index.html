@@ -1,94 +1,32 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
+<base href="./full/">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#040a11">
-<meta name="description" content="驾驶星舰掠过黑洞，穿越虫洞，在白屿海岸追寻失落的回波。支持手机横屏触控与体感驾驶。">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<title>事件视界 · 深空回波 | EVENT HORIZON</title>
-<link rel="icon" href="./assets/mark.svg">
-<link rel="stylesheet" href="./style.css">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#020408">
+<meta name="description" content="驾驶星舰穿过虫洞，游历 18 个星区，在轨道与地表之间自由往返，随时加入远星舰队的战役。">
+<title>事件视界 · EVENT HORIZON</title>
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="touch.css">
+<link rel="license" href="GODOT.txt">
+<link rel="license" href="OFL.txt">
 </head>
 <body>
-<svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-<symbol id="brand" viewBox="0 0 48 48"><circle cx="24" cy="24" r="15" stroke-dasharray="39 8" transform="rotate(12 24 24)"/><ellipse cx="24" cy="24" rx="23" ry="3.5" transform="rotate(18 24 24)"/><path d="M18 17q6-6 12 0"/><circle cx="41" cy="12" r="1.7" fill="currentColor"/></symbol>
-<symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
-<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
-<symbol id="full" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></symbol>
-<symbol id="map" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="11" ry="5" transform="rotate(-28 12 12)"/><circle cx="6" cy="5" r="1.3"/></symbol>
-<symbol id="gear" viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h5m4 0h9"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></symbol>
-<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
-<symbol id="aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></symbol>
-<symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19M14 5l7 7-7 7"/></symbol>
-<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
-<symbol id="radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 12l5-8M9 8a5 5 0 1 0 7 7"/><circle cx="18" cy="11" r="1" fill="currentColor"/></symbol>
-<symbol id="boost" viewBox="0 0 24 24"><path d="M5 12l7-7 7 7M5 19l7-7 7 7"/></symbol>
-<symbol id="back" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></symbol>
-<symbol id="guide" viewBox="0 0 24 24"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 1-4-3-9-1zM12 6v15M6 9h3M6 13h3M15 9h3M15 13h3"/></symbol>
-<symbol id="engines" viewBox="0 0 24 24"><path d="M5 5v14m14-14v14M9 8v8m6-8v8M2 12h3m14 0h3"/></symbol>
-<symbol id="sling" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><path d="M6 16c-6 6-7 1-2-4C11 5 23 1 22 6s-15 15-20 13M8 10q2-5 8-3"/></symbol>
-<symbol id="gate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="20 8"/><path d="M4 11c2 9 14 9 14 1 0-7-11-7-11 0 0 5 7 4 7 0 0-2-3-2-3 0"/></symbol>
-<symbol id="belt" viewBox="0 0 24 24"><path d="M2 9l6-6 6 3 1 7-7 3-5-2zM14 17l4-3 4 3-2 4h-5zM17 6l2-3 3 4-3 2z"/></symbol>
-<symbol id="homebase" viewBox="0 0 24 24"><path d="M12 2l9 16-9-4-9 4zM7 21l5-3 5 3"/></symbol>
-<symbol id="land" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 16v5h18v-5"/></symbol>
-<symbol id="rescue" viewBox="0 0 24 24"><path d="M2 12h5l3-7 4 14 3-7h5"/><circle cx="12" cy="12" r="10" stroke-dasharray="19 12" transform="rotate(35 12 12)"/></symbol>
-<symbol id="rings" viewBox="0 0 24 24"><ellipse cx="7" cy="12" rx="4" ry="9"/><path d="M13 5c5 0 5 14 0 14m6-12c3 0 3 10 0 10"/></symbol>
-<symbol id="dust" viewBox="0 0 24 24"><circle cx="7" cy="17" r="4"/><path d="M7 10l9-8m-3 11 9-9m-9 14 7-7"/></symbol>
-<symbol id="combat" viewBox="0 0 24 24"><path d="M3 5l9-3 9 3v6q0 6-9 11-9-5-9-11zM8 13l4-5 4 5"/></symbol>
-</svg>
-<canvas id="space" aria-label="事件视界三维飞行画面"></canvas>
-<canvas id="scope" aria-hidden="true"></canvas>
-<div id="fade"></div>
-<div id="home">
- <header><div class="insignia"><svg><use href="#brand"/></svg>远星舰队 <i></i> <b>ARGO</b></div>
- <div class="buttons"><button disabled data-do="help" title="飞行指南" class="icon"><svg><use href="#guide"/></svg></button><button data-do="audio" class="icon" title="声音"><svg><use href="#volume"/></svg></button><button data-do="fullscreen" title="全屏" class="icon"><svg><use href="#full"/></svg></button><button disabled data-do="settings" title="设置" class="icon"><svg><use href="#gear"/></svg></button></div></header>
- <main>
-  <div class="edition"><i></i> 深空回波　<span>WEB EDITION</span></div>
-  <h1>事件视界</h1>
-  <p class="roman">EVENT HORIZON</p>
-  <div id="playrow">
-   <button class="primary" data-do="start" disabled><span id="launch">预热星空</span> <svg><use href="#arrow"/></svg></button>
-   <button disabled data-do="tour"><svg><use href="#sling"/></svg>黑洞掠行</button>
-   <button disabled class="plain" data-do="help"><svg><use href="#radar"/></svg>飞行指南</button>
-  </div>
-  <progress id="loading" aria-label="载入星域" value="1" max="4"></progress>
-  <p id="homeNote" role="status">正在载入星空、战机和行星</p>
- </main>
- <footer><div class="sectorKey"><span></span> 01　幽渊 <i></i> 02　澄海</div><span>2.7　/　浏览器试玩版</span></footer>
-</div>
-<div id="hud" hidden>
- <div id="sector"><b></b><small></small></div>
- <nav class="buttons">
-  <button data-do="calibrate" id="cal" class="icon" hidden title="体感回正"><svg><use href="#aim"/></svg></button>
-  <button data-do="chart" id="navChart"><svg><use href="#map"/></svg>航图</button>
-  <button data-do="pause" title="暂停" class="icon"><svg><use href="#pause"/></svg></button>
- </nav>
- <div id="instruction"><strong></strong><span></span><div id="progress"><i></i></div></div>
- <div id="telemetry"><b id="velocity">0</b> <small>m/s</small><div class="gauge"><i></i></div><div class="status"></div></div>
- <div id="throttle" aria-label="滑动调节油门"><div class="shaft"><div></div><i></i></div><span>油门</span></div>
- <div id="stick"><i></i></div>
- <div id="helm" hidden aria-hidden="true"><i></i></div>
- <div id="actions"><button id="aux" data-do="aux"></button><button id="interact" data-do="act"><svg aria-hidden="true"><use href="#radar"/></svg><span></span></button><button id="brake" data-do="brake"><svg><use href="#engines"/></svg>制动</button></div>
- <button id="burn" data-do="boost"><svg><use href="#boost"/></svg>加力</button>
- <div id="keys"></div>
-</div>
-<div id="dialog" hidden>
- <section role="dialog" aria-modal="true" aria-labelledby="paneltitle">
-  <header>
-   <div><small id="kicker"></small><h2 id="paneltitle"></h2></div>
-   <span id="credit">制作：Src塑料</span>
-   <button data-do="back" title="返回" class="icon"><svg><use href="#close"/></svg></button>
-  </header>
-  <div id="content"></div>
- </section>
-</div>
-<div id="toast" role="status"></div>
-<div id="fault" hidden><b>无法启动三维画面</b><p></p><button class="primary" onclick="location.reload()">重新载入</button></div>
-<script>
-function fault(e){const b=document.querySelector('#fault');b.hidden=false;b.querySelector('p').textContent=String(e?.message||e).slice(0,220)}
-if(location.protocol==='file:'&&!window.webArchive)fault('请打开随附的单文件试玩版。开发目录需要通过 HTTP 或 HTTPS 访问。')
-</script>
-<script type="module" src="./main.js"></script>
-</body>
-</html>
+<canvas id="canvas" tabindex="0" aria-label="事件视界" oncontextmenu="event.preventDefault()"></canvas>
+<main id="boot">
+<header><span>EVENT HORIZON</span><span>制作　Src塑料</span></header>
+<h1>事件视界</h1>
+<section>
+<div id="actions"><button id="go" disabled>进入游戏 <b>→</b></button></div>
+<div id="status" aria-live="polite">正在读取资源清单</div>
+<progress hidden id="bar" max="1" value="0"></progress>
+</section>
+<footer><span>18 个星区　 /　 自由探索　 /　 舰队战役　 /　 地表远征</span><a href="../quick.html">快速飞行 · 旧试玩版 ↗</a></footer>
+</main>
+<aside id="orbit" hidden><div id="info"></div><progress id="tile" value="0" max="1"></progress><button hidden id="retry">重试</button></aside>
+<script src="godot.js"></script>
+<script src="touch.js"></script>
+<script src="start.js"></script>
+</body></html>
